@@ -1,0 +1,67 @@
+import { toolSchemas } from "../schemas/toolSchemas.js";
+
+const descriptions = {
+    list_students:
+        "List students accessible to the authenticated caller. " +
+        "Optionally filter by name. Use this before other student " +
+        "tools when the student's identity is uncertain. If multiple " +
+        "students match, ask the caller to choose.",
+
+    get_roadmap:
+        "Retrieve goals and milestones for an accessible student. " +
+        "Use the exact student ID obtained from list_students. " +
+        "Do not infer missing goals or milestone statuses.",
+
+    list_sessions:
+        "Retrieve an accessible student's sessions. Use upcoming " +
+        "for future sessions or past for previous sessions. " +
+        "Omit status to retrieve both. Use this tool to identify " +
+        "the correct session before requesting a reschedule.",
+
+    get_progress:
+        "Retrieve recorded progress for an accessible student. " +
+        "Optionally provide inclusive from and to dates in YYYY-MM-DD " +
+        "format. Missing entries do not prove that no progress occurred.",
+
+    search_faqs:
+        "Search program FAQs for a relevant answer. Use this for " +
+        "general program questions. If no reliable answer is found, " +
+        "do not invent a policy or present a guess as fact.",
+
+    reschedule_session:
+        "Move an eligible session to a specified future datetime. " +
+        "Use only when the caller clearly requests a change and the " +
+        "session and new time are unambiguous. This changes stored " +
+        "session data. Do not use it to check availability.",
+
+    escalate_to_coach:
+        "Create a task for the student's assigned coach. Provide " +
+        "the exact student ID, reason and factual summary. " +
+        "Do not claim that a message has been delivered.",
+
+    log_feedback:
+        "Record feedback or a complaint for an accessible student. " +
+        "Preserve the caller's meaning. This records feedback and " +
+        "does not automatically escalate it to a coach."
+};
+
+export const toolRegistry = new Map();
+
+for (const [name, description] of Object.entries(descriptions)) {
+    toolRegistry.set(name, {
+        name,
+        description,
+        schema: toolSchemas[name],
+        handler: null
+    });
+}
+
+export function getToolDefinitions() {
+    return Array.from(toolRegistry.values()).map(
+        ({ name, description, schema }) => ({
+            name,
+            description,
+            schema
+        })
+    );
+}
