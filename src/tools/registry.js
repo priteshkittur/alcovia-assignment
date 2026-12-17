@@ -1,5 +1,12 @@
 import { toolSchemas } from "../schemas/toolSchemas.js";
+
 import { listStudents } from "./students.js";
+
+import { getRoadmap } from "./roadmap.js";
+
+import { getProgress } from "./progress.js";
+
+import { listSessions } from "./sessions.js";
 
 const descriptions = {
     list_students:
@@ -9,9 +16,11 @@ const descriptions = {
         "students match, ask the caller to choose.",
 
     get_roadmap:
-        "Retrieve goals and milestones for an accessible student. " +
-        "Use the exact student ID obtained from list_students. " +
-        "Do not infer missing goals or milestone statuses.",
+        "Retrieve recorded goals and milestones for an accessible " +
+        "student using their exact student ID. Check recent progress " +
+        "before claiming that a milestone is complete. If roadmap " +
+        "and progress records disagree, explain the discrepancy " +
+        "and recommend verification with the assigned coach.",
 
     list_sessions:
         "Retrieve an accessible student's sessions. Use upcoming " +
@@ -46,7 +55,10 @@ const descriptions = {
         "does not automatically escalate it to a coach."
 };
 const handlers = {
-    list_students: listStudents
+    list_students: listStudents,
+    get_roadmap: getRoadmap,
+    get_progress: getProgress,
+    list_sessions: listSessions
 };
 export const toolRegistry = new Map();
 
