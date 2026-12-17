@@ -13,6 +13,14 @@ import {
 
 import { searchFAQs } from "./faqs.js";
 
+import {
+    escalateToCoach
+} from "./escalation.js";
+
+import {
+    logFeedback
+} from "./feedback.js";
+
 const descriptions = {
     list_students:
         "List students accessible to the authenticated caller. " +
@@ -57,14 +65,20 @@ const descriptions = {
         "to check availability or retry a successful action.",
 
     escalate_to_coach:
-        "Create a task for the student's assigned coach. Provide " +
-        "the exact student ID, reason and factual summary. " +
-        "Do not claim that a message has been delivered.",
+        "Create a task for the student's assigned coach when " +
+        "the caller requests assistance or human intervention. " +
+        "Provide the exact student ID, a short reason and a " +
+        "factual summary. The assigned coach is determined " +
+        "automatically. Do not invent details or claim that " +
+        "a message has been delivered. Do not repeat a " +
+        "successful escalation.",
 
     log_feedback:
-        "Record feedback or a complaint for an accessible student. " +
-        "Preserve the caller's meaning. This records feedback and " +
-        "does not automatically escalate it to a coach."
+        "Record feedback or a complaint for an accessible " +
+        "student. Provide the exact student ID and preserve " +
+        "the caller's original meaning. This action records " +
+        "feedback only. It does not create a coach task, " +
+        "send a notification or change a session."
 };
 const handlers = {
     list_students: listStudents,
@@ -72,16 +86,30 @@ const handlers = {
     get_progress: getProgress,
     list_sessions: listSessions,
     search_faqs: searchFAQs,
-    reschedule_session: rescheduleSession
+    reschedule_session: rescheduleSession,
+    escalate_to_coach: escalateToCoach,
+    log_feedback: logFeedback
 };
 export const toolRegistry = new Map();
 
 for (const [name, description] of Object.entries(descriptions)) {
+    if (typeof handlers[name] !== "function") {
+        throw new Error(
+            `Missing handler for tool: ${name}`
+        );
+    }
+
+    if (!toolSchemas[name]) {
+        throw new Error(
+            `Missing schema for tool: ${name}`
+        );
+    }
+
     toolRegistry.set(name, {
         name,
         description,
         schema: toolSchemas[name],
-        handler: handlers[name] ?? null
+        handler: handlers[name]
     });
 }
 

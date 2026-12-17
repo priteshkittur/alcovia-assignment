@@ -14,7 +14,6 @@ import {
 import {
     errorHandler,
     notFound,
-    invalidRequest
 } from "./core/errors.js";
 
 import { resetStore } from "./core/store.js";
@@ -52,12 +51,6 @@ app.post("/tools/:toolName", async (req, res, next) => {
         } = req.body;
 
         validateArguments(toolName, args);
-
-        if (typeof tool.handler !== "function") {
-            throw invalidRequest(
-                "This tool has not been implemented yet."
-            );
-        }
 
         const caller = {
             caller_id,
