@@ -18,7 +18,8 @@ const implementedTools = [
     "list_students",
     "get_roadmap",
     "get_progress",
-    "list_sessions"
+    "list_sessions",
+    "search_faqs"
 ];
 
 describe("Alcovia sample API contracts", () => {
