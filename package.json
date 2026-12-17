@@ -17,6 +17,12 @@
     "test:watch": "vitest",
     "audit:data": "node scripts/auditData.js"
   },
-  "description": "AI assistant tool service with relationship-based authorization and deterministic actions",
-  "author": "Pritesh Kittur"
+  "description": "AI assistant tool service for student roadmaps, mentoring sessions, progress tracking and authorized actions.",
+  "author": "Pritesh Kittur",
+  "name": "alcovia-tool-service",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
 }
