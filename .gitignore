@@ -22,3 +22,5 @@ npm-debug.log*
 # Operating system
 .DS_Store
 Thumbs.db
+
+audit-report.txt
