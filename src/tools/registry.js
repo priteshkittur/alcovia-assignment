@@ -6,7 +6,10 @@ import { getRoadmap } from "./roadmap.js";
 
 import { getProgress } from "./progress.js";
 
-import { listSessions } from "./sessions.js";
+import {
+    listSessions,
+    rescheduleSession
+} from "./sessions.js";
 
 import { searchFAQs } from "./faqs.js";
 
@@ -43,10 +46,15 @@ const descriptions = {
         "clarification or offer escalation to the assigned coach.",
 
     reschedule_session:
-        "Move an eligible session to a specified future datetime. " +
-        "Use only when the caller clearly requests a change and the " +
-        "session and new time are unambiguous. This changes stored " +
-        "session data. Do not use it to check availability.",
+        "Move an existing scheduled session to a new future " +
+        "datetime. Call only when the user explicitly requests " +
+        "a change and the session and replacement time are " +
+        "unambiguous. Obtain the session ID from list_sessions. " +
+        "Provide an ISO datetime with a timezone offset. " +
+        "The tool enforces notice periods, scheduling conflicts, " +
+        "winter break and monthly limits. A successful call " +
+        "changes the stored schedule. Do not use this tool " +
+        "to check availability or retry a successful action.",
 
     escalate_to_coach:
         "Create a task for the student's assigned coach. Provide " +
@@ -63,7 +71,8 @@ const handlers = {
     get_roadmap: getRoadmap,
     get_progress: getProgress,
     list_sessions: listSessions,
-    search_faqs: searchFAQs
+    search_faqs: searchFAQs,
+    reschedule_session: rescheduleSession
 };
 export const toolRegistry = new Map();
 
