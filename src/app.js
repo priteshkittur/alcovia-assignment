@@ -1,4 +1,5 @@
 import express from "express";
+import { verifyCaller } from "./core/authorization.js";
 
 import {
     toolRegistry,
@@ -62,6 +63,8 @@ app.post("/tools/:toolName", async (req, res, next) => {
             caller_id,
             role
         };
+
+        verifyCaller(caller);
 
         const data = await tool.handler(caller, args);
 

@@ -1,4 +1,5 @@
 import { toolSchemas } from "../schemas/toolSchemas.js";
+import { listStudents } from "./students.js";
 
 const descriptions = {
     list_students:
@@ -44,7 +45,9 @@ const descriptions = {
         "Preserve the caller's meaning. This records feedback and " +
         "does not automatically escalate it to a coach."
 };
-
+const handlers = {
+    list_students: listStudents
+};
 export const toolRegistry = new Map();
 
 for (const [name, description] of Object.entries(descriptions)) {
@@ -52,7 +55,7 @@ for (const [name, description] of Object.entries(descriptions)) {
         name,
         description,
         schema: toolSchemas[name],
-        handler: null
+        handler: handlers[name] ?? null
     });
 }
 
