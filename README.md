@@ -1,5 +1,11 @@
 # Alcovia Assistant Tool Service
 
+<!-- demo:start -->
+[![API Tests](https://github.com/priteshkittur/alcovia-assignment/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/priteshkittur/alcovia-assignment/actions/workflows/test.yml) · [Postman collection](docs/Alcovia.postman_collection.json) · [2-minute demo](docs/Alcovia-demo.mp4)
+
+Run the collection in order on a disposable local server. It resets all action history.
+<!-- demo:end -->
+
 An HTTP service exposing eight tools for student discovery, roadmaps,
 sessions, progress, FAQs, rescheduling, coach escalation and feedback.
 
