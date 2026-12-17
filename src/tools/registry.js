@@ -8,6 +8,8 @@ import { getProgress } from "./progress.js";
 
 import { listSessions } from "./sessions.js";
 
+import { searchFAQs } from "./faqs.js";
+
 const descriptions = {
     list_students:
         "List students accessible to the authenticated caller. " +
@@ -34,9 +36,11 @@ const descriptions = {
         "format. Missing entries do not prove that no progress occurred.",
 
     search_faqs:
-        "Search program FAQs for a relevant answer. Use this for " +
-        "general program questions. If no reliable answer is found, " +
-        "do not invent a policy or present a guess as fact.",
+        "Search current programme FAQs using a natural-language " +
+        "question. Ask about one policy at a time. Results are " +
+        "restricted to the caller's audience. If no reliable " +
+        "answer is found, do not invent a policy. Request " +
+        "clarification or offer escalation to the assigned coach.",
 
     reschedule_session:
         "Move an eligible session to a specified future datetime. " +
@@ -58,7 +62,8 @@ const handlers = {
     list_students: listStudents,
     get_roadmap: getRoadmap,
     get_progress: getProgress,
-    list_sessions: listSessions
+    list_sessions: listSessions,
+    search_faqs: searchFAQs
 };
 export const toolRegistry = new Map();
 
